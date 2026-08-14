@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+  <title>番茄钟</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="phase-work">
+  <div id="app">
+    <header class="topbar">
+      <span class="phase-label" id="phaseLabel">工作</span>
+      <div class="topbar-actions">
+        <button id="miniBtn" class="icon-btn" title="置顶迷你模式">⤢</button>
+        <button id="settingsBtn" class="icon-btn" title="设置">⚙</button>
+      </div>
+    </header>
+
+    <main class="timer-wrap">
+      <div class="ring">
+        <svg viewBox="0 0 260 260">
+          <circle class="ring-bg" cx="130" cy="130" r="120" />
+          <circle class="ring-fg" id="ringFg" cx="130" cy="130" r="120" />
+        </svg>
+        <div class="time-display">
+          <div id="timeText" class="time-text">25:00</div>
+          <div id="roundText" class="round-text">第 1 轮</div>
+        </div>
+      </div>
+      <div class="dots" id="dots"></div>
+    </main>
+
+    <div class="controls">
+      <button id="resetBtn" class="btn ghost" title="重置当前阶段">↺</button>
+      <button id="startBtn" class="btn primary">开始</button>
+      <button id="skipBtn" class="btn ghost" title="跳过当前阶段">⏭</button>
+    </div>
+
+    <section class="stats">
+      <div class="stat">
+        <span class="stat-num" id="statCount">0</span>
+        <span class="stat-label">今日番茄</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num" id="statFocus">0</span>
+        <span class="stat-label">专注 / 分钟</span>
+      </div>
+    </section>
+
+    <section class="settings" id="settingsPanel" hidden>
+      <h3 class="settings-title">设置</h3>
+      <div class="field">
+        <label for="inWork">工作时长（分钟）</label>
+        <input type="number" id="inWork" min="1" max="180" />
+      </div>
+      <div class="field">
+        <label for="inShort">短休息（分钟）</label>
+        <input type="number" id="inShort" min="1" max="60" />
+      </div>
+      <div class="field">
+        <label for="inLong">长休息（分钟）</label>
+        <input type="number" id="inLong" min="1" max="120" />
+      </div>
+      <div class="field">
+        <label for="inRounds">几个番茄后长休息</label>
+        <input type="number" id="inRounds" min="1" max="12" />
+      </div>
+      <div class="field checkbox">
+        <label for="inAuto">自动开始下一阶段</label>
+        <input type="checkbox" id="inAuto" />
+      </div>
+      <p class="settings-hint">修改后立即生效，当前阶段计时会重置。</p>
+    </section>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

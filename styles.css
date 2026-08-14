@@ -1,0 +1,235 @@
+:root {
+  --bg: #f6f5f2;
+  --card: #ffffff;
+  --text: #2b2a28;
+  --text-muted: #8a877f;
+  --border: #e7e4de;
+  --accent: #e2554a;
+  --accent-soft: #fbe9e7;
+}
+
+body.phase-short { --accent: #2f9e6d; --accent-soft: #e6f4ec; }
+body.phase-long  { --accent: #3b7dd8; --accent-soft: #e7eefb; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  height: 100vh;
+  user-select: none;
+  -webkit-user-select: none;
+  overflow: hidden;
+}
+
+#app {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 22px 22px;
+}
+
+/* 顶栏 */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.phase-label {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 4px 14px;
+  border-radius: 999px;
+  letter-spacing: 1px;
+}
+
+.topbar-actions { display: flex; gap: 6px; }
+
+.icon-btn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 18px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.icon-btn:hover { background: var(--border); color: var(--text); }
+
+/* 计时环 */
+.timer-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  justify-content: center;
+  gap: 14px;
+}
+
+.ring { position: relative; width: 260px; height: 260px; }
+
+.ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+
+.ring circle {
+  fill: none;
+  stroke-width: 12;
+}
+
+.ring-bg { stroke: var(--border); }
+
+.ring-fg {
+  stroke: var(--accent);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.5s linear, stroke 0.4s;
+}
+
+.time-display {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.time-text {
+  font-size: 60px;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 1px;
+}
+
+.round-text {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.dots { display: flex; gap: 8px; }
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--border);
+  transition: background 0.3s, transform 0.3s;
+}
+.dot.done { background: var(--accent); }
+.dot.current { background: var(--accent); transform: scale(1.25); }
+
+/* 控制按钮 */
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 8px 0 18px;
+}
+
+.btn {
+  border: none;
+  cursor: pointer;
+  border-radius: 12px;
+  font-family: inherit;
+  transition: transform 0.05s, box-shadow 0.2s, background 0.2s;
+}
+.btn:active { transform: scale(0.96); }
+
+.btn.primary {
+  background: var(--accent);
+  color: #fff;
+  font-size: 17px;
+  font-weight: 600;
+  padding: 14px 52px;
+  box-shadow: 0 6px 16px var(--accent-soft);
+}
+.btn.primary:hover { filter: brightness(1.05); }
+
+.btn.ghost {
+  width: 48px;
+  height: 48px;
+  background: var(--card);
+  color: var(--text-muted);
+  font-size: 20px;
+  border: 1px solid var(--border);
+}
+.btn.ghost:hover { color: var(--text); border-color: var(--accent); }
+
+/* 统计 */
+.stats {
+  display: flex;
+  gap: 12px;
+}
+
+.stat {
+  flex: 1;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.stat-num { font-size: 24px; font-weight: 600; color: var(--accent); }
+.stat-label { font-size: 12px; color: var(--text-muted); }
+
+/* 设置面板 */
+.settings {
+  margin-top: 14px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.settings-title { font-size: 14px; font-weight: 600; margin-bottom: 10px; }
+
+.field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.field label { color: var(--text); }
+
+.field input[type="number"] {
+  width: 64px;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+  text-align: center;
+  font-family: inherit;
+}
+.field input[type="number"]:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+
+.field.checkbox input { width: 18px; height: 18px; accent-color: var(--accent); }
+
+.settings-hint { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+/* 迷你模式：只保留计时环与开始/停止 */
+body.mini #app { padding: 8px 12px; }
+body.mini .topbar-actions .icon-btn:not(#miniBtn),
+body.mini .stats,
+body.mini .settings,
+body.mini #skipBtn,
+body.mini #resetBtn,
+body.mini .dots,
+body.mini #roundText { display: none; }
+
+body.mini .timer-wrap { justify-content: center; }
+body.mini .ring { width: 120px; height: 120px; }
+body.mini .time-text { font-size: 30px; }
+body.mini .controls { margin: 4px 0; }
+body.mini .btn.primary { padding: 8px 34px; font-size: 15px; }
